@@ -100,7 +100,8 @@ Computer Use 的基本闭环是：
 
 ## 三、最小可运行工程
 
-> **本篇源码（GitHub）**：[java-agent-demos / a13-frontier](https://github.com/kennethfan/java-agent-demos/tree/main/a13-frontier) · 共享核心：[agent-core](https://github.com/kennethfan/java-agent-demos/tree/main/agent-core)
+> **本篇源码（GitHub）**：https://github.com/kennethfan/java-agent-demos/tree/main/a13-frontier
+> 共享核心：https://github.com/kennethfan/java-agent-demos/tree/main/agent-core
 
 模块 `a13-frontier` 加入父 POM，只依赖 `agent-core` 与 JUnit：
 

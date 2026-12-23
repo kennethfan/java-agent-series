@@ -55,7 +55,8 @@ RAG 有两条链路：
 
 ## 三、最小可运行工程
 
-> **本篇源码（GitHub）**：[java-agent-demos / a04-rag](https://github.com/kennethfan/java-agent-demos/tree/main/a04-rag) · 共享核心：[agent-core](https://github.com/kennethfan/java-agent-demos/tree/main/agent-core)
+> **本篇源码（GitHub）**：https://github.com/kennethfan/java-agent-demos/tree/main/a04-rag
+> 共享核心：https://github.com/kennethfan/java-agent-demos/tree/main/agent-core
 
 A4 在 `agent-core` 新增 `rag` 包，并增加 `a04-rag` 模块：
 

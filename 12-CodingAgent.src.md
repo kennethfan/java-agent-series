@@ -86,7 +86,8 @@ A12 是**工程级最小闭环**，不是生产级编码平台：
 
 ## 三、最小可运行工程
 
-> **本篇源码（GitHub）**：[java-agent-demos / a12-coding-agent](https://github.com/kennethfan/java-agent-demos/tree/main/a12-coding-agent) · 共享核心：[agent-core](https://github.com/kennethfan/java-agent-demos/tree/main/agent-core)
+> **本篇源码（GitHub）**：https://github.com/kennethfan/java-agent-demos/tree/main/a12-coding-agent
+> 共享核心：https://github.com/kennethfan/java-agent-demos/tree/main/agent-core
 
 A12 作为最后一个核心模块加入 `agent-core` 的消费者；没有修改系列仓库源码的工具默认行为：
 

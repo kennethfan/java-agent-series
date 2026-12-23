@@ -86,7 +86,7 @@ JDK 由 jenv 管理（本篇在默认 JDK 17 上运行）；测试启动 stdio �
 
 ## 三、最小可运行工程
 
-> **本篇源码（GitHub）**：[java-agent-demos / x01-mcp-server](https://github.com/kennethfan/java-agent-demos/tree/main/x01-mcp-server)
+> **本篇源码（GitHub）**：https://github.com/kennethfan/java-agent-demos/tree/main/x01-mcp-server
 
 ```text
 demos/x01-mcp-server/

@@ -302,9 +302,9 @@ cd java-agent-series
 python3 check_links.py   # 离线：Markdown/HTML 本地链接、锚文本、图片与 NUL 占位符
 ```
 
-- 每篇文章篇首「示例工程」与第三节「最小可运行工程」都直接链接到对应模块：
+- 每篇文章篇首「示例工程」提供对应模块的直链；第三节「最小可运行工程」打印完整 GitHub 地址（自动链接）：
   `https://github.com/kennethfan/java-agent-demos/tree/main/<module>`；
-  使用共享核心的模块同时链接 `agent-core`；A11 另附 `a11-frameworks/labs`。
+  使用共享核心的模块同时给出 `agent-core`；A11 另附 `a11-frameworks/labs`；X1 独立无核心链接。
 - 外链（GitHub 仓库/模块、规范与基准站点、JEP、JDK 等）需联网核验；示例模块目录可通过 `gh api repos/kennethfan/java-agent-demos/contents/<module>?ref=main` 确认存在。
 - 文章 HTML 由各 `build_a*_html.py`/`build_x0*_html.py` 生成；其中 `inline()` 的占位符替换需循环到稳定，否则 `[`00-系列总纲.md`](./00-系列总纲.md)` 这类“行内代码做链接文本”会残留 NUL（显示成 `0` 乱码）。
 
@@ -622,4 +622,5 @@ mvn -q -o -DskipTests -pl x02-jdk21-concurrency -am package exec:exec
 | **X2 封面标题重叠** | 封面用 `ImageDraw.text` 的 y 是顶部而非基线，大标题下沿压住副标题 | 生成后 `read_image` 复查；X2 调整标题/副标题坐标并重新生成 |
 | **索引页与文章/统计脱节** | 新增文章或测试数变化后，索引页缺卡片/数字过期 | `build_index_html.py` 的 `ARTICLES/ROUTES` 与统计为单一数据源；构建时逐项校验 HTML/Markdown 与 demos 模块存在；改完重建 |
 | **行内代码作链接文本的 NUL 乱码** | 15 篇 HTML 末尾 `系列总纲：` 锚文本显示为 `0`，源 Markdown 正常 | `[`00-系列总纲.md`](./00-系列总纲.md)` 先转成行内代码占位符再被链接正则嵌套；`build_*_html.py` 的 `inline()` 改为循环替换直到无占位符，全部 HTML 重建；`check_links.py` 检查 NUL 与空锚文本 |
+| **裸 URL 自动链接 `IndexError: no such group`** | `keep_url` 使用 `m.group(1)`，但 URL 正则没有捕获组；只有新增裸仓库地址后触发 | 改为 `m.group(0)`；给 URL 自动链接加 `word-break:break-all` 防手机溢出；重建 15 篇并跑 `check_links.py` 与 390px 浏览器检查 |
 | **文章源码链接只到根仓库/指向错误模块** | 读者需自行找模块；A11 的 labs、A13/X1 模块链接不直观 | 所有文章篇首 + 第三节加 `<module>` 直链；使用 agent-core 的补核心链接，A11 补 `labs/`；用 gh API 逐模块验证目录存在 |

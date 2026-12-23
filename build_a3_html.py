@@ -58,15 +58,15 @@ def inline(text: str) -> str:
     def keep_link(m: re.Match) -> str:
         stash.append(
             f'<a href="{m.group(2)}" style="color:{ACCENT};text-decoration:none;'
-            f'border-bottom:1px solid #C9C0EE;">{m.group(1)}</a>')
+            f'border-bottom:1px solid #C9C0EE;word-break:break-all;">{m.group(1)}</a>')
         return f"\x00{len(stash) - 1}\x00"
 
     text = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", keep_link, text)
 
     def keep_url(m: re.Match) -> str:
         stash.append(
-            f'<a href="{m.group(1)}" style="color:{ACCENT};text-decoration:none;'
-            f'border-bottom:1px solid #C9C0EE;">{m.group(1)}</a>')
+            f'<a href="{m.group(0)}" style="color:{ACCENT};text-decoration:none;'
+            f'border-bottom:1px solid #C9C0EE;word-break:break-all;">{m.group(0)}</a>')
         return f"\x00{len(stash) - 1}\x00"
 
     text = re.sub(r"https?://[^\s<>()（）\[\]]+", keep_url, text)

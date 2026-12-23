@@ -72,7 +72,8 @@ Agent 工程中常见的组合是：**虚拟线程做执行器 + 信号量/连�
 
 ## 三、最小可运行工程
 
-> **本篇源码（GitHub）**：[java-agent-demos / x02-jdk21-concurrency](https://github.com/kennethfan/java-agent-demos/tree/main/x02-jdk21-concurrency) · 共享核心：[agent-core](https://github.com/kennethfan/java-agent-demos/tree/main/agent-core)
+> **本篇源码（GitHub）**：https://github.com/kennethfan/java-agent-demos/tree/main/x02-jdk21-concurrency
+> 共享核心：https://github.com/kennethfan/java-agent-demos/tree/main/agent-core
 
 模块 `x02-jdk21-concurrency` 依赖 `agent-core` 与 JUnit；它**只在 JDK 21 的 profile 中激活**：
 

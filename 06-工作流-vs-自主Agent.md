@@ -77,7 +77,8 @@ A6 的引擎刻意做小：显式 `WorkflowGraph`、`WorkflowEngine`、`Checkpoi
 
 ## 三、最小可运行工程
 
-> **本篇源码（GitHub）**：[java-agent-demos / a06-workflow](https://github.com/kennethfan/java-agent-demos/tree/main/a06-workflow) · 共享核心：[agent-core](https://github.com/kennethfan/java-agent-demos/tree/main/agent-core)
+> **本篇源码（GitHub）**：https://github.com/kennethfan/java-agent-demos/tree/main/a06-workflow
+> 共享核心：https://github.com/kennethfan/java-agent-demos/tree/main/agent-core
 
 A6 在 `agent-core` 新增 `workflow` 包，并增加 `a06-workflow` 模块：
 

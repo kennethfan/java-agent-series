@@ -81,7 +81,8 @@ A7 不实现完整 A2A，但概念可以一一映射：
 
 ## 三、最小可运行工程
 
-> **本篇源码（GitHub）**：[java-agent-demos / a07-multi-agent](https://github.com/kennethfan/java-agent-demos/tree/main/a07-multi-agent) · 共享核心：[agent-core](https://github.com/kennethfan/java-agent-demos/tree/main/agent-core)
+> **本篇源码（GitHub）**：https://github.com/kennethfan/java-agent-demos/tree/main/a07-multi-agent
+> 共享核心：https://github.com/kennethfan/java-agent-demos/tree/main/agent-core
 
 A7 在 `agent-core` 新增 `multi` 包，并增加 `a07-multi-agent` 模块：
 

@@ -74,7 +74,8 @@ Agent 把这两者接起来：
 
 ## 三、最小可运行工程
 
-> **本篇源码（GitHub）**：[java-agent-demos / a01-minimal-agent](https://github.com/kennethfan/java-agent-demos/tree/main/a01-minimal-agent) · 共享核心：[agent-core](https://github.com/kennethfan/java-agent-demos/tree/main/agent-core)
+> **本篇源码（GitHub）**：https://github.com/kennethfan/java-agent-demos/tree/main/a01-minimal-agent
+> 共享核心：https://github.com/kennethfan/java-agent-demos/tree/main/agent-core
 
 示例在 `java-agent-series/demos/`，单仓多模块：
 
