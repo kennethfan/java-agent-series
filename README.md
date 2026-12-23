@@ -52,6 +52,7 @@ java-agent-series/
 ├── build_agent_code.py            # 源稿代码块 → code-N.png（一对一）
 ├── build_agent_md.py              # .src.md → .md（代码块替换为图片引用）
 ├── build_index_html.py            # 生成 index.html：校验文章/模块链接，输出筛选+搜索导航页
+├── check_links.py                 # 离线检查 Markdown/HTML 本地链接、锚文本与 NUL 乱码
 ├── build_a1_html.py / build_a2_html.py / build_a3_html.py / build_a4_html.py / build_a5_html.py / build_a6_html.py / build_a7_html.py / build_a8_html.py / build_a9_html.py / build_a10_html.py / build_a11_html.py / build_a12_html.py / build_a13_html.py / build_x01_html.py / build_x02_html.py
 ├── gen_a1_figs.py / gen_a2_figs.py / gen_a3_figs.py / gen_a4_figs.py / gen_a5_figs.py / gen_a6_figs.py / gen_a7_figs.py / gen_a8_figs.py / gen_a9_figs.py / gen_a10_figs.py / gen_a11_figs.py / gen_a12_figs.py / gen_a13_figs.py / gen_x01_figs.py / gen_x02_figs.py
 ├── gen_a1_cover.py / gen_a2_cover.py / gen_a3_cover.py / gen_a4_cover.py / gen_a5_cover.py / gen_a6_cover.py / gen_a7_cover.py / gen_a8_cover.py / gen_a9_cover.py / gen_a10_cover.py / gen_a11_cover.py / gen_a12_cover.py / gen_a13_cover.py / gen_x01_cover.py / gen_x02_cover.py
@@ -293,6 +294,19 @@ python3 build_index_html.py
 ```
 
 > 索引页为单文件、无外部依赖；包含 4 阶段学习路线、15 篇文章卡片、核心/扩展/番外筛选、搜索（按 `/` 聚焦）及工程快速开始。文章增删或测试统计变化时，同步更新 `build_index_html.py` 顶部的 `ARTICLES`、`ROUTES`、统计与版本号后重建。
+
+### 检查文章链接
+
+```bash
+cd java-agent-series
+python3 check_links.py   # 离线：Markdown/HTML 本地链接、锚文本、图片与 NUL 占位符
+```
+
+- 每篇文章篇首「示例工程」与第三节「最小可运行工程」都直接链接到对应模块：
+  `https://github.com/kennethfan/java-agent-demos/tree/main/<module>`；
+  使用共享核心的模块同时链接 `agent-core`；A11 另附 `a11-frameworks/labs`。
+- 外链（GitHub 仓库/模块、规范与基准站点、JEP、JDK 等）需联网核验；示例模块目录可通过 `gh api repos/kennethfan/java-agent-demos/contents/<module>?ref=main` 确认存在。
+- 文章 HTML 由各 `build_a*_html.py`/`build_x0*_html.py` 生成；其中 `inline()` 的占位符替换需循环到稳定，否则 `[`00-系列总纲.md`](./00-系列总纲.md)` 这类“行内代码做链接文本”会残留 NUL（显示成 `0` 乱码）。
 
 ---
 
@@ -607,3 +621,5 @@ mvn -q -o -DskipTests -pl x02-jdk21-concurrency -am package exec:exec
 | **JDK 21 多个 preview 陷阱** | 把 X2 放进 JDK 17/25 根构建失败；`ExecutorService.close()` 等待忽略中断任务；`synchronized` 内阻塞会 pin 载体线程 | Maven profile 按 JDK 范围隔离；测试/工具使用可中断阻塞与闩锁；阻塞路径用 `ReentrantLock`/缩小同步区；虚拟线程用 Semaphore 限流、CPU 任务留给平台池 |
 | **X2 封面标题重叠** | 封面用 `ImageDraw.text` 的 y 是顶部而非基线，大标题下沿压住副标题 | 生成后 `read_image` 复查；X2 调整标题/副标题坐标并重新生成 |
 | **索引页与文章/统计脱节** | 新增文章或测试数变化后，索引页缺卡片/数字过期 | `build_index_html.py` 的 `ARTICLES/ROUTES` 与统计为单一数据源；构建时逐项校验 HTML/Markdown 与 demos 模块存在；改完重建 |
+| **行内代码作链接文本的 NUL 乱码** | 15 篇 HTML 末尾 `系列总纲：` 锚文本显示为 `0`，源 Markdown 正常 | `[`00-系列总纲.md`](./00-系列总纲.md)` 先转成行内代码占位符再被链接正则嵌套；`build_*_html.py` 的 `inline()` 改为循环替换直到无占位符，全部 HTML 重建；`check_links.py` 检查 NUL 与空锚文本 |
+| **文章源码链接只到根仓库/指向错误模块** | 读者需自行找模块；A11 的 labs、A13/X1 模块链接不直观 | 所有文章篇首 + 第三节加 `<module>` 直链；使用 agent-core 的补核心链接，A11 补 `labs/`；用 gh API 逐模块验证目录存在 |

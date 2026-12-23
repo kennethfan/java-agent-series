@@ -10,7 +10,7 @@
 >
 > **模型协议**：本篇离线演示不调用模型；生产仍遵循 A1 起的 OpenAI 兼容 Chat Completions（默认 DeepSeek）
 >
-> **示例工程**：`demos/a13-frontier`，依赖 `agent-core`；GitHub：[kennethfan/java-agent-demos](https://github.com/kennethfan/java-agent-demos)
+> **示例工程**：`demos/a13-frontier`，依赖 `agent-core`；GitHub 源码：[java-agent-demos / a13-frontier](https://github.com/kennethfan/java-agent-demos/tree/main/a13-frontier)
 >
 > **本篇目标**：用可离线运行的 Java 代码理解三种协议的消息形状、Computer Use 的输入/动作护栏与多模态消息、三个基准各自测什么，以及 `pass@k` 的计算与 `pass^k` 的区别；同时诚实标注示例与完整协议实现的距离。规范持续演进，接入前请以 [MCP 规范](https://modelcontextprotocol.io/specification/latest)、[A2A 规范](https://a2a-protocol.org/latest/specification/)、[AG-UI 事件文档](https://docs.ag-ui.com/concepts/events) 的当前版本为准。
 
@@ -99,6 +99,8 @@ Computer Use 的基本闭环是：
 ---
 
 ## 三、最小可运行工程
+
+> **本篇源码（GitHub）**：[java-agent-demos / a13-frontier](https://github.com/kennethfan/java-agent-demos/tree/main/a13-frontier) · 共享核心：[agent-core](https://github.com/kennethfan/java-agent-demos/tree/main/agent-core)
 
 模块 `a13-frontier` 加入父 POM，只依赖 `agent-core` 与 JUnit：
 

@@ -10,7 +10,7 @@
 >
 > **模型协议**：本篇离线演示不调用模型；模型/工具调用仍由 A1 的 OpenAI 兼容协议代表
 >
-> **示例工程**：`demos/x02-jdk21-concurrency`；GitHub：[kennethfan/java-agent-demos](https://github.com/kennethfan/java-agent-demos)
+> **示例工程**：`demos/x02-jdk21-concurrency`；GitHub 源码：[java-agent-demos / x02-jdk21-concurrency](https://github.com/kennethfan/java-agent-demos/tree/main/x02-jdk21-concurrency)
 >
 > **本篇目标**：理解平台线程池、虚拟线程、结构化并发三者各自解决什么；实现带只读/写分类、信号量限流、超时取消与保序的 `VirtualThreadToolRunner`；实现 `ShutdownOnFailure` / `ShutdownOnSuccess` 的工具扇出；掌握 `--enable-preview`、JVM/编译/测试/exec 配置与 jenv 多 JDK 下的工程边界；清楚 preview API 的迁移代价与生产边界。
 
@@ -71,6 +71,8 @@ Agent 工程中常见的组合是：**虚拟线程做执行器 + 信号量/连�
 ---
 
 ## 三、最小可运行工程
+
+> **本篇源码（GitHub）**：[java-agent-demos / x02-jdk21-concurrency](https://github.com/kennethfan/java-agent-demos/tree/main/x02-jdk21-concurrency) · 共享核心：[agent-core](https://github.com/kennethfan/java-agent-demos/tree/main/agent-core)
 
 模块 `x02-jdk21-concurrency` 依赖 `agent-core` 与 JUnit；它**只在 JDK 21 的 profile 中激活**：
 

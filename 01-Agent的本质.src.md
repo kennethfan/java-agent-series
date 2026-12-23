@@ -10,7 +10,7 @@
 >
 > **模型协议**：OpenAI 兼容 Chat Completions，默认 DeepSeek（`https://api.deepseek.com` / `deepseek-chat`）
 >
-> **示例工程**：`demos/a01-minimal-agent`，共享核心在 `demos/agent-core`；GitHub：[kennethfan/java-agent-demos](https://github.com/kennethfan/java-agent-demos)
+> **示例工程**：`demos/a01-minimal-agent`，共享核心在 `demos/agent-core`；GitHub 源码：[java-agent-demos / a01-minimal-agent](https://github.com/kennethfan/java-agent-demos/tree/main/a01-minimal-agent)
 >
 > **本篇目标**：读完能自己写出一个不依赖框架、能调工具、能正确终止的 Java Agent，并用单测验证它。
 
@@ -75,6 +75,8 @@ messages + tools  →  message
 ---
 
 ## 三、最小可运行工程
+
+> **本篇源码（GitHub）**：[java-agent-demos / a01-minimal-agent](https://github.com/kennethfan/java-agent-demos/tree/main/a01-minimal-agent) · 共享核心：[agent-core](https://github.com/kennethfan/java-agent-demos/tree/main/agent-core)
 
 示例在 `java-agent-series/demos/`，单仓多模块：
 

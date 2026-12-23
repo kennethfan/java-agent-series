@@ -75,8 +75,14 @@ def inline(text: str) -> str:
                   rf'<strong style="color:{INK};font-weight:600;">\1</strong>', text)
     text = re.sub(r"(?<!\*)\*([^*\n]+)\*(?!\*)",
                   r'<em style="font-style:italic;">\1</em>', text)
-    for i, html in enumerate(stash):
-        text = text.replace(f"\x00{i}\x00", html)
+    changed = True
+    while changed:
+        changed = False
+        for i, html in enumerate(stash):
+            token = f"\x00{i}\x00"
+            if token in text:
+                text = text.replace(token, html)
+                changed = True
     return text
 
 

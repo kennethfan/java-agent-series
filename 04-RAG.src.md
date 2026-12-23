@@ -10,7 +10,7 @@
 >
 > **模型协议**：OpenAI 兼容 Chat Completions，默认 DeepSeek（`https://api.deepseek.com` / `deepseek-chat`）；Embedding 走 OpenAI 兼容 `/embeddings` 接口，可按服务商配置
 >
-> **示例工程**：`demos/a04-rag`，共享核心在 `demos/agent-core`；GitHub：[kennethfan/java-agent-demos](https://github.com/kennethfan/java-agent-demos)
+> **示例工程**：`demos/a04-rag`，共享核心在 `demos/agent-core`；GitHub 源码：[java-agent-demos / a04-rag](https://github.com/kennethfan/java-agent-demos/tree/main/a04-rag)
 >
 > **本篇目标**：实现一条可离线测试的最小 RAG 链路——文档切分、Embedding、向量召回、重排、编号注入、引用校验，并理解每一环的取舍与坑。
 
@@ -54,6 +54,8 @@ RAG 有两条链路：
 ---
 
 ## 三、最小可运行工程
+
+> **本篇源码（GitHub）**：[java-agent-demos / a04-rag](https://github.com/kennethfan/java-agent-demos/tree/main/a04-rag) · 共享核心：[agent-core](https://github.com/kennethfan/java-agent-demos/tree/main/agent-core)
 
 A4 在 `agent-core` 新增 `rag` 包，并增加 `a04-rag` 模块：
 

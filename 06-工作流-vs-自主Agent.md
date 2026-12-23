@@ -10,7 +10,7 @@
 >
 > **模型协议**：OpenAI 兼容 Chat Completions，默认 DeepSeek（`https://api.deepseek.com` / `deepseek-chat`）；确定性路径不需要模型 Key
 >
-> **示例工程**：`demos/a06-workflow`，共享核心在 `demos/agent-core`；GitHub：[kennethfan/java-agent-demos](https://github.com/kennethfan/java-agent-demos)
+> **示例工程**：`demos/a06-workflow`，共享核心在 `demos/agent-core`；GitHub 源码：[java-agent-demos / a06-workflow](https://github.com/kennethfan/java-agent-demos/tree/main/a06-workflow)
 >
 > **本篇目标**：理解工作流与自主 Agent 的边界，手写一个带显式路由、断点存储、人工审批暂停/恢复的小型工作流引擎，并用退款审批示例把“确定性优先”落地。
 
@@ -76,6 +76,8 @@ A6 的引擎刻意做小：显式 `WorkflowGraph`、`WorkflowEngine`、`Checkpoi
 ---
 
 ## 三、最小可运行工程
+
+> **本篇源码（GitHub）**：[java-agent-demos / a06-workflow](https://github.com/kennethfan/java-agent-demos/tree/main/a06-workflow) · 共享核心：[agent-core](https://github.com/kennethfan/java-agent-demos/tree/main/agent-core)
 
 A6 在 `agent-core` 新增 `workflow` 包，并增加 `a06-workflow` 模块：
 

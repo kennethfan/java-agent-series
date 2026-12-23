@@ -10,7 +10,7 @@
 >
 > **模型协议**：OpenAI 兼容 Chat Completions，默认 DeepSeek（`https://api.deepseek.com` / `deepseek-chat`）
 >
-> **示例工程**：`demos/a12-coding-agent`，共享核心在 `demos/agent-core`；GitHub：[kennethfan/java-agent-demos](https://github.com/kennethfan/java-agent-demos)
+> **示例工程**：`demos/a12-coding-agent`，共享核心在 `demos/agent-core`；GitHub 源码：[java-agent-demos / a12-coding-agent](https://github.com/kennethfan/java-agent-demos/tree/main/a12-coding-agent)
 >
 > **本篇目标**：实现工作区沙箱、文件读写、glob/grep、原子补丁与回滚、白名单命令、固定 Git 操作、上下文地图、审批与审计，把它们组装成可预算控制的 Coding Agent，并用脚本模型和 A8 评测框架做离线验收；清楚哪些安全边界仍需容器与人工流程补齐。
 
@@ -85,6 +85,8 @@ A12 是**工程级最小闭环**，不是生产级编码平台：
 ---
 
 ## 三、最小可运行工程
+
+> **本篇源码（GitHub）**：[java-agent-demos / a12-coding-agent](https://github.com/kennethfan/java-agent-demos/tree/main/a12-coding-agent) · 共享核心：[agent-core](https://github.com/kennethfan/java-agent-demos/tree/main/agent-core)
 
 A12 作为最后一个核心模块加入 `agent-core` 的消费者；没有修改系列仓库源码的工具默认行为：
 

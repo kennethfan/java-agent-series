@@ -10,7 +10,7 @@
 >
 > **模型协议**：本篇不需要模型 Key；模型/Agent 由 MCP 客户端扮演（测试里是 SDK 客户端），示例不访问外网（除首次 Maven 下载依赖）
 >
-> **示例工程**：`demos/x01-mcp-server`；GitHub：[kennethfan/java-agent-demos](https://github.com/kennethfan/java-agent-demos)
+> **示例工程**：`demos/x01-mcp-server`；GitHub 源码：[java-agent-demos / x01-mcp-server](https://github.com/kennethfan/java-agent-demos/tree/main/x01-mcp-server)
 >
 > **本篇目标**：用官方 SDK 跑通 stdio 与 Streamable HTTP 两种 MCP 服务端传输；写清工具 schema/annotations、参数二次校验、协议错误与工具错误分层；用真实客户端验证 stdout 洁净、握手、会话与 Origin 拦截；记录 Jackson 3 依赖冲突等 Java 实战坑。
 
@@ -85,6 +85,8 @@ JDK 由 jenv 管理（本篇在默认 JDK 17 上运行）；测试启动 stdio �
 ---
 
 ## 三、最小可运行工程
+
+> **本篇源码（GitHub）**：[java-agent-demos / x01-mcp-server](https://github.com/kennethfan/java-agent-demos/tree/main/x01-mcp-server)
 
 ![代码 1](X1-MCPServer-figs/code-1.png)
 

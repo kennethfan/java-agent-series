@@ -10,7 +10,7 @@
 >
 > **模型协议**：OpenAI 兼容 Chat Completions，默认 DeepSeek（`https://api.deepseek.com` / `deepseek-chat`）
 >
-> **示例工程**：`demos/a07-multi-agent`，共享核心在 `demos/agent-core`；GitHub：[kennethfan/java-agent-demos](https://github.com/kennethfan/java-agent-demos)
+> **示例工程**：`demos/a07-multi-agent`，共享核心在 `demos/agent-core`；GitHub 源码：[java-agent-demos / a07-multi-agent](https://github.com/kennethfan/java-agent-demos/tree/main/a07-multi-agent)
 >
 > **本篇目标**：实现一套进程内的多 Agent 协议与 Supervisor（角色卡片、消息信封、委派/交接、白名单、轨迹与失败传播），并用模型驱动的主管与三个客服角色演示一次完整协作；同时理解 A2A 的边界与代价。
 
@@ -80,6 +80,8 @@ A7 不实现完整 A2A，但概念可以一一映射：
 ---
 
 ## 三、最小可运行工程
+
+> **本篇源码（GitHub）**：[java-agent-demos / a07-multi-agent](https://github.com/kennethfan/java-agent-demos/tree/main/a07-multi-agent) · 共享核心：[agent-core](https://github.com/kennethfan/java-agent-demos/tree/main/agent-core)
 
 A7 在 `agent-core` 新增 `multi` 包，并增加 `a07-multi-agent` 模块：
 
